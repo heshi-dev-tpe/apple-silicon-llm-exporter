@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.heshi.macllm-exporter</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/python3</string>
+    <!-- Absolute path to the script -->
+    <string>/Users/YOU/apple-silicon-llm-exporter/macllm_exporter.py</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- 127.0.0.1 for local only, or this Mac's VPN (e.g. Tailscale) IP so Prometheus can reach it -->
+    <key>MACLLM_LISTEN</key>
+    <string>127.0.0.1:9835</string>
+    <!-- Homebrew paths, so macmon is found -->
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/tmp/macllm-exporter.log</string>
+  <key>StandardErrorPath</key>
+  <string>/tmp/macllm-exporter.log</string>
+</dict>
+</plist>
